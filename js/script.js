@@ -93,8 +93,8 @@ const CHAR_COLORS = {
   aina: '#aed581', lluna: '#ffd54f'
 };
 
-// Solució secreta única: un ocupant per fila i per columna, cap en casella d'objecte.
-// La Lluna comparteix estança (PATI2) amb exactament un altre personatge (Aina).
+// Solució secreta vàlida: un ocupant per fila i per columna, cap en casella d'objecte.
+// La Lluna (PATI2) comparteix estança amb exactament un altre personatge (Aina).
 const SOLUCIO = {
   avi: { r: 0, c: 1 },
   tiet: { r: 1, c: 5 },
@@ -123,6 +123,7 @@ const modalOk = document.getElementById('modal-ok');
 
 // ---------- Tauler ----------
 function buildBoard() {
+  boardEl.style.position = 'relative';
   boardEl.style.gridTemplateColumns = `repeat(${COLS}, ${CELL}px)`;
   boardEl.style.gridTemplateRows = `repeat(${ROWS}, ${CELL}px)`;
 
@@ -170,7 +171,7 @@ function createCharEl(ch) {
   el.className = 'char';
   el.dataset.id = ch.id;
   el.style.borderColor = CHAR_COLORS[ch.id] || CHAR_COLORS.lluna;
-  el.innerHTML = `<span style="font-size:26px">${ch.emoji}</span><span class="name">${ch.nom}</span><span class="hint">${ch.pista}</span>`;
+  el.innerHTML = `<div class="char-head"><span class="emoji">${ch.emoji}</span><span class="name">${ch.nom}</span></div><span class="hint">${ch.pista}</span>`;
   el.addEventListener('click', (e) => {
     e.stopPropagation();
     if (justDragged) return;
@@ -198,6 +199,8 @@ function renderChars() {
 function placeCharOnBoard(id, r, c) {
   const el = document.querySelector(`.char[data-id="${id}"]`);
   if (!el) return;
+
+  // neteja entrada antiga de la graella
   const old = placement[id];
   if (old) delete gridOcc[cellKey(old.r, old.c)];
 
@@ -205,12 +208,15 @@ function placeCharOnBoard(id, r, c) {
   el.classList.remove('palette');
   el.classList.add('inboard');
   cell.appendChild(el);
+
   el.style.position = 'absolute';
   el.style.left = '0';
   el.style.top = '0';
   el.style.width = '100%';
   el.style.height = '100%';
   el.style.borderColor = CHAR_COLORS[id] || '#8d6e63';
+  el.style.zIndex = '10';
+
   placement[id] = { r, c };
   gridOcc[cellKey(r, c)] = id;
 }
@@ -218,24 +224,27 @@ function placeCharOnBoard(id, r, c) {
 function removeChar(id) {
   const el = document.querySelector(`.char[data-id="${id}"]`);
   if (!el) return;
+
   const p = placement[id];
   if (p) delete gridOcc[cellKey(p.r, p.c)];
   delete placement[id];
+
   el.classList.remove('inboard');
   el.classList.add('palette');
+
   const slot = document.querySelector(`.char-slot[data-id="${id}"]`);
   if (slot) slot.appendChild(el);
+
   el.style.position = '';
   el.style.left = '';
   el.style.top = '';
   el.style.width = '';
   el.style.height = '';
+  el.style.zIndex = '';
 }
 
 // ---------- Arrastratge ----------
 let dragId = null;
-let startX = 0, startY = 0;
-let initR = null, initC = null;
 let justDragged = false;
 
 function onPointerDown(e) {
@@ -244,21 +253,7 @@ function onPointerDown(e) {
   if (dragId !== null) return;
   dragId = id;
   el.classList.add('dragging');
-  el.setPointerCapture(e.pointerId);
   justDragged = false;
-
-  const p = placement[id];
-  let rect;
-  if (p) {
-    const cell = cellEl(p.r, p.c);
-    rect = cell.getBoundingClientRect();
-    initR = p.r; initC = p.c;
-  } else {
-    rect = el.getBoundingClientRect();
-    initR = null; initC = null;
-  }
-  startX = e.clientX - rect.left;
-  startY = e.clientY - rect.top;
 }
 
 function onPointerMove(e) {
@@ -266,8 +261,8 @@ function onPointerMove(e) {
   justDragged = true;
   const el = document.querySelector(`.char[data-id="${dragId}"]`);
   el.style.position = 'fixed';
-  el.style.left = (e.clientX - startX) + 'px';
-  el.style.top = (e.clientY - startY) + 'px';
+  el.style.left = (e.clientX - CELL / 2) + 'px';
+  el.style.top = (e.clientY - CELL / 2) + 'px';
   el.style.width = CELL + 'px';
   el.style.height = CELL + 'px';
   el.style.zIndex = 30;
@@ -298,9 +293,6 @@ function onPointerUp(e) {
 
   const id = dragId;
   dragId = null;
-  initR = null; initC = null;
-  justDragged = false;
-  el.releasePointerCapture(e.pointerId);
 
   if (target) {
     const { r, c } = target;
@@ -310,11 +302,13 @@ function onPointerUp(e) {
     } else {
       const occId = gridOcc[cellKey(r, c)];
       if (occId && occId !== id) {
+        // Intercanviar: l'altre va a l'origen d'aquest (si en té)
         const origin = placement[id];
         if (origin) {
           placeCharOnBoard(occId, origin.r, origin.c);
           placeCharOnBoard(id, r, c);
         } else {
+          // Vinia del panell i una casella ocupada: treure l'altre al panell i colocar aquest
           removeChar(occId);
           placeCharOnBoard(id, r, c);
         }

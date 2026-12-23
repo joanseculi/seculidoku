@@ -364,6 +364,21 @@ No inventar mecàniques noves ni modificar les regles establertes.
 **Una última decisió abans de programar:** hem de definir com encaixen les 100 caselles dins de les 10 estances. És important perquè no totes les estances necessàriament tindran el mateix nombre de caselles, i el saló ha de continuar sent una sola habitació.
 
 
-2.
+## POSEM OBJECTES
 
-val a la casa falta posar objectes, a la hab1 posa un llit i una estanteria, hab2 posa un llit i una altra estanteria, pati, posa armari, ssalo posa 2 sofas, taula i tv, hab3 llit i armari, hab4 llit i armari, cuina armari i taula, hab 5 llit i estanterioa, pati1 i pat1 estanteria i armari, lavvabo estanteria i estanteria, aquestes caselles no es poden posar personatges. I despres els personatges s'han de veure be estan un sobnre l altre, has de pensar que hem de dir on estar cada personatge, es a dir , al costat dell llit, o al costat d una taula, o al costat de una estanteria, etc. hem de idear una posicio per cada un peruque nomes hi hagi una solucio, pensa ho
+Falta posar objectes, a la hab1 posa un llit i una estanteria, hab2 posa un llit i una altra estanteria, pati, posa armari, ssalo posa 2 sofas, taula i tv, hab3 llit i armari, hab4 llit i armari, cuina armari i taula, hab 5 llit i estanterioa, pati1 i pat1 estanteria i armari, lavvabo estanteria i estanteria, aquestes caselles no es poden posar personatges. I despres els personatges s'han de veure be estan un sobnre l altre, has de pensar que hem de dir on estar cada personatge, es a dir , al costat dell llit, o al costat d una taula, o al costat de una estanteria, etc. hem de idear una posicio per cada un peruque nomes hi hagi una solucio, pensa ho
+
+## SOLUCIO
+
+Personatge	Fila	Columna	Estança
+Avi	0	1	SALÓ
+Tiet	1	5	CUINA
+Anna	2	7	WC
+Maria	3	0	HAB1
+Biel	4	3	SALÓ
+Antía	5	4	WC
+Ferrán	6	6	CUINA
+Aleix	7	2	PATI1
+Aina	8	9	PATI2
+Lluna	9	8	PATI2
+La Lluna està al PATI2 i comparteix habitació amb Aina (qui l'ha trobat). Cap casella coincideix amb un objecte (llit, armari, estanteria, sofà, taula o TV).
