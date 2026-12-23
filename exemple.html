@@ -7,22 +7,22 @@
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; background: #f7f3ea; color: #5d4037; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    header { text-align: center; padding: 16px 12px 8px; background: #fff; border-bottom: 4px solid #8d6e63; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 6px; text-transform: uppercase; color: #8d6e63; }
+    header { text-align: center; padding: 16px 12px 8px; background: #fff; border-bottom: 4px solid #8d6e63; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 50; }
+    header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 6px; text-transform: uppercase; color: #8d6e63; font-weight: 900; }
     header p { margin: 4px 0 0; font-size: 1rem; color: #d4a373; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
-    header a.back { display: inline-block; margin-top: 8px; color: #8d6e63; text-decoration: none; font-weight: 700; }
-    .wrap { display: flex; gap: 16px; padding: 24px; max-width: 900px; margin: 0 auto; align-items: flex-start; }
-    .panel { width: 260px; flex-shrink: 0; background: #fff; border: 2px solid #8d6e63; border-radius: 10px; padding: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
-    .panel h2 { margin: 0 0 10px; font-size: 1.1rem; border-bottom: 2px dashed #8d6e63; padding-bottom: 6px; }
+    header a.back { display: inline-block; margin-top: 8px; color: #8d6e63; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    .wrap { display: flex; gap: 18px; padding: 24px; max-width: 1050px; margin: 0 auto; align-items: flex-start; }
+    .panel { width: 280px; flex-shrink: 0; background: #fff; border: 1px solid #efe1d5; border-radius: 14px; padding: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .panel h2 { margin: 0 0 12px; font-size: 1.1rem; border-bottom: 2px solid #efe1d5; padding-bottom: 8px; color: #5d4037; }
     .map { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .board { display: grid; gap: 4px; background: #cfd8dc; border-radius: 6px; padding: 4px; touch-action: none; }
     :root { --cell: 56px; }
-    .cell { width: var(--cell); height: var(--cell); border-radius: 4px; position: relative; overflow: hidden; }
+    .board { display: grid; gap: 4px; background: #cfd8dc; border-radius: 8px; padding: 4px; touch-action: none; }
+    .cell { width: var(--cell); height: var(--cell); border-radius: 4px; position: relative; overflow: hidden; background: #fff; cursor: pointer; }
     .cell.blocked { background: #bdbdbd !important; cursor: not-allowed; opacity: 0.85; }
     .cell.conflict { box-shadow: inset 0 0 0 2px #e57373; background: #ffcdd2 !important; }
-    .room-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font-size: 8px; font-weight: 800; color: rgba(0,0,0,0.4); text-transform: uppercase; z-index: 0; mix-blend-mode: multiply; }
-    .object { position: absolute; inset: 4px; display: grid; place-items: center; font-size: 20px; pointer-events: none; z-index: 1; border-radius: 4px; background: rgba(255,255,255,0.55); }
-    .object-name { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 7px; font-weight: 800; color: rgba(0,0,0,0.5); pointer-events: none; white-space: nowrap; text-shadow: 0 0 4px rgba(255,255,255,0.8); z-index: 1; }
+    .room-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font-size: 8px; font-weight: 900; color: rgba(0,0,0,0.45); text-transform: uppercase; z-index: 0; mix-blend-mode: multiply; letter-spacing: 0.4px; }
+    .object { position: absolute; inset: 6px; display: grid; place-items: center; font-size: 18px; pointer-events: none; z-index: 1; border-radius: 4px; background: rgba(255,255,255,0.6); }
+    .object-name { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 7px; font-weight: 800; color: rgba(0,0,0,0.55); pointer-events: none; white-space: nowrap; text-shadow: 0 0 4px rgba(255,255,255,0.8); z-index: 1; }
     .char { width: var(--cell); height: var(--cell); border-radius: 8px; background: #fff; border: 3px solid #8d6e63; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 26px; cursor: grab; position: absolute; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.18); user-select: none; transition: transform 0.15s ease; padding: 4px; }
     .char:active { cursor: grabbing; transform: scale(1.08); z-index: 20; }
     .char.dragging { opacity: 0.9; border-color: #d4a373; box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
@@ -32,26 +32,32 @@
     .char .name { font-size: 13px; font-weight: 800; color: #4e342e; white-space: nowrap; text-shadow: 0 0 4px rgba(255,255,255,0.8); }
     .char .hint { font-size: 10px; color: #8a6d5b; margin-top: 4px; text-align: center; line-height: 1.2; pointer-events: none; }
     .chars { display: flex; flex-direction: column; gap: 8px; }
-    .char-slot { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border-radius: 6px; background: #faf6f0; cursor: grab; }
-    .char-slot:active { cursor: grabbing; }
-    .char-slot .char { position: static; width: auto; height: auto; min-width: 44px; font-size: 20px; border-width: 2px; box-shadow: none; transform: none; padding: 6px 8px; cursor: grab; }
+    .char-slot { display: flex; align-items: flex-start; gap: 8px; padding: 10px; border-radius: 10px; background: #faf6f0; cursor: grab; border: 1px solid #efe1d5; }
+    .char-slot:active { cursor: grabbing; background: #f3eadb; }
+    .char-slot .char { position: static; width: auto; height: auto; min-width: 44px; font-size: 20px; border-width: 2px; box-shadow: none; transform: none; padding: 8px 10px; cursor: grab; }
     .char-slot .char .char-head { gap: 5px; }
     .char-slot .char .emoji { font-size: 20px; }
     .char-slot .char .name { font-size: 12px; }
     .char-slot .char .hint { font-size: 9px; margin-top: 3px; }
     .char-slot .char.dragging { position: fixed; width: var(--cell); height: var(--cell); font-size: 26px; border-width: 3px; box-shadow: 0 6px 16px rgba(0,0,0,0.25); padding: 4px; }
     .msg { margin-top: 8px; min-height: 24px; font-weight: 700; font-size: 0.95rem; text-align: center; }
-    .btn { background: #8d6e63; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; display: inline-block; text-decoration: none; }
-    .btn:hover { background: #795548; }
-    .btns { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-sec { background: #cfd8dc; color: #5d4037; }
-    .btn-sec:hover { background: #b0bec5; }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-align: center; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit; }
+    .btn-primary { background: #8d6e63; color: #fff; box-shadow: 0 4px 12px rgba(141,110,99,0.35); width: 100%; }
+    .btn-primary:hover { background: #795548; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(141,110,99,0.45); }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 100; }
     .modal.hidden { display: none; }
-    .modal-card { background: #fff; padding: 26px 22px; border-radius: 12px; border: 2px solid #8d6e63; text-align: center; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
-    .modal-card h2 { margin: 0 0 10px; font-size: 1.5rem; color: #8d6e63; }
-    .clues p { margin: 4px 0; font-size: 0.92rem; line-height: 1.5; color: #6d4c41; }
+    .modal-card { background: #fff; padding: 28px 24px; border-radius: 16px; border: 1px solid #efe1d5; text-align: center; max-width: 400px; box-shadow: 0 12px 30px rgba(0,0,0,0.18); }
+    .modal-card h2 { margin: 0 0 12px; font-size: 1.6rem; color: #8d6e63; font-weight: 800; }
+    .modal-card p { margin: 0 0 20px; color: #5d4037; line-height: 1.5; font-size: 1rem; }
+    .clues p { margin: 4px 0; font-size: 0.9rem; line-height: 1.55; color: #6d4c41; }
     .clues p:first-child { margin-top: 0; }
+    .clues strong { color: #5d4037; }
+    .intro { font-size: 0.9rem; color: #7a6357; line-height: 1.6; margin-top: 10px; }
+    .solucio { margin-top: 14px; padding: 14px; border-radius: 12px; background: #ffe4b5; border: 1px solid #d4a373; color: #7a5a33; font-size: 0.88rem; line-height: 1.6; }
+    .solucio h4 { margin: 0 0 8px; font-size: 1rem; color: #7a5a33; text-transform: uppercase; letter-spacing: 1px; }
+    .solucio table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .solucio td { padding: 4px 6px; border-bottom: 1px solid #e8c28a; }
+    .solucio td:first-child { font-weight: 700; width: 90px; color: #8d6e63; }
     @media (max-width: 760px) { .wrap { flex-direction: column; align-items: stretch; padding: 12px; } .panel { width: auto; } .board { width: 100%; } }
   </style>
 </head>
@@ -66,23 +72,33 @@
     <aside class="panel">
       <h2>Personatges</h2>
       <div id="chars" class="chars"></div>
-      <p style="font-size:0.85rem; color:#6d4c41; margin-top:10px;">Arrossegueu cada un al tauler.</p>
+      <p class="intro">Arrossegueu cadascun a una casella buida del tauler. Clica un personatge ja colocat per treure'l.</p>
     </aside>
 
     <section class="map">
       <div id="board" class="board"></div>
       <div id="msg" class="msg"></div>
-      <button id="check" class="btn">Comprova l'exemple</button>
+      <button id="check" class="btn btn-primary">Comprova l'exemple</button>
     </section>
 
     <aside class="panel">
       <h2>Instruccions</h2>
       <div class="clues">
-        <p><strong>Objectiu:</strong> col·locà els 5 personatges en caselles buides, un per fila i una per columna.</p>
-        <p>Les caselles grises tenen un objecte (llit, armari, taula, sofà, estanteria) i <strong>no es pot posar cap personatge</strong>.</p>
-        <p>Cada personatge té una pista de on haurà d'anar (text per sota del nom).</p>
-        <p>Clica un personatge ja colocat per treure'l al panell.</p>
+        <p><strong>Objectiu:</strong> col·locà els 5 personatges en caselles buides, una per fila i una per columna.</p>
+        <p>Les caselles amb objectes (sofà, taula, llit, armari) <strong>no s'hi pot posar ningú</strong>.</p>
+        <p>Cada personatge té una pista de on hauria d'anar (text per sota del nom).</p>
         <p>Quan creu que està bé, premeu <strong>Comprova l'exemple</strong>.</p>
+      </div>
+      <div class="solucio">
+        <h4>Solució vàlida</h4>
+        <table>
+          <tr><td>Anna</td><td>Fila 0 · Columna 0 · HAB1</td></tr>
+          <tr><td>Biel</td><td>Fila 1 · Columna 2 · HAB2</td></tr>
+          <tr><td>Antía</td><td>Fila 2 · Columna 4 · CUINA</td></tr>
+          <tr><td>Tiet</td><td>Fila 3 · Columna 1 · SALÓ</td></tr>
+          <tr><td>Lluna</td><td>Fila 4 · Columna 3 · CUINA</td></tr>
+        </table>
+        <p style="margin:8px 0 0"><strong>Qui l'ha trobat:</strong> Antía (comparteix la CUINA amb la Lluna).</p>
       </div>
     </aside>
   </div>
@@ -91,7 +107,7 @@
     <div class="modal-card">
       <h2 id="modal-title">?</h2>
       <p id="modal-text"></p>
-      <button id="modal-ok" class="btn">Acceptar</button>
+      <button id="modal-ok" class="btn btn-primary">Acceptar</button>
     </div>
   </div>
 
@@ -106,31 +122,38 @@
     const modalText = document.getElementById('modal-text');
     const modalOk = document.getElementById('modal-ok');
 
-    // Quartes simples 5x5: cada fila/coluna és una zona
-    const ROOM_LABELS = {
-      '0,0':'HAB1','0,1':'SALÓ','0,2':'HAB2','0,3':'HAB3','0,4':'PATI1',
-      '1,0':'HAB4','1,1':'SALÓ','1,2':'CUINA','1,3':'WC','1,4':'PATI2',
-      '2,0':'HAB1','2,1':'HALL','2,2':'HAB5','2,3':'CUINA','2,4':'WC',
-      '3,0':'HAB4','3,1':'SALÓ','3,2':'HAB2','3,3':'HAB3','3,4':'PATI1',
-      '4,0':'HAB5','4,1':'HALL','4,2':'HAB1','4,3':'SALÓ','4,4':'PATI2'
+    // Colors d'estança iguals que el joc de 10x10
+    const ROOM_COLORS = {
+      HAB1: '#fff7e6',
+      HAB2: '#fde2e4',
+      SALÓ: '#ffe4b5',
+      CUINA: '#e0f2f1'
     };
 
-    // Objectes (caselles bloquejades)
+    const ROOM_MAP = [
+      ['HAB1','HAB1','HAB2','HAB2','HAB2'],
+      ['HAB1','HAB1','HAB2','HAB2','HAB2'],
+      ['SALÓ','SALÓ','CUINA','CUINA','CUINA'],
+      ['SALÓ','SALÓ','CUINA','CUINA','CUINA'],
+      ['SALÓ','SALÓ','CUINA','CUINA','CUINA']
+    ];
+
+    // Objectes bloquejats
     const OBJECTS = [
-      { r:0, c:2, emoji:'🛏️', nom:'Llit' },
-      { r:1, c:0, emoji:'🗄️', nom:'Armari' },
-      { r:2, c:2, emoji:'🪑', nom:'Taula' },
-      { r:3, c:3, emoji:'🛋️', nom:'Sofà' },
-      { r:4, c:0, emoji:'📚', nom:'Estanteria' }
+      { r:0, c:1, emoji:'🛏️', nom:'Llit' },
+      { r:0, c:2, emoji:'🛋️', nom:'Sofà' },
+      { r:1, c:3, emoji:'🪑', nom:'Taula' },
+      { r:3, c:0, emoji:'🪑', nom:'Taula' },
+      { r:3, c:4, emoji:'🗄️', nom:'Armari' }
     ];
     const BLOCKED = new Set(OBJECTS.map(o => `${o.r},${o.c}`));
 
     const CHARACTERS = [
-      { id:'anna', nom:'Anna', emoji:'👩', pista:'al costat de la taula', sol:{r:0,c:0} },
-      { id:'biel', nom:'Biel', emoji:'👦', pista:'al costat del llit', sol:{r:1,c:2} },
+      { id:'anna', nom:'Anna', emoji:'👩', pista:'al costat del llit', sol:{r:0,c:0} },
+      { id:'biel', nom:'Biel', emoji:'👦', pista:'al costat del sofà', sol:{r:1,c:2} },
       { id:'antia', nom:'Antía', emoji:'👧', pista:'al costat de l\'armari', sol:{r:2,c:4} },
-      { id:'tiet', nom:'Tiet', emoji:'🧔', pista:'al costat del sofà', sol:{r:3,c:1} },
-      { id:'lluna', nom:'Lluna', emoji:'🐈', pista:'amagada', sol:{r:4,c:3} }
+      { id:'tiet', nom:'Tiet', emoji:'🧔', pista:'al costat de la taula', sol:{r:3,c:1} },
+      { id:'lluna', nom:'Lluna', emoji:'🐈', pista:'amagada (no la reveals)', sol:{r:4,c:3} }
     ];
 
     const placement = {};
@@ -144,10 +167,12 @@
           const cell = document.createElement('div');
           cell.className = 'cell';
           cell.dataset.r = r; cell.dataset.c = c;
-          cell.style.backgroundColor = '#fff';
+          const room = ROOM_MAP[r][c];
+          cell.style.backgroundColor = ROOM_COLORS[room] || '#fff';
+          cell.dataset.room = room;
           const lab = document.createElement('span');
           lab.className = 'room-label';
-          lab.textContent = ROOM_LABELS[`${r},${c}`];
+          lab.textContent = room;
           cell.appendChild(lab);
           if (BLOCKED.has(`${r},${c}`)) {
             cell.classList.add('blocked');
@@ -293,7 +318,7 @@
       });
       if (ok) {
         modalTitle.textContent = 'Exemple resolt correctament!';
-        modalText.textContent = 'Has situat tots els personatges seguint la solució única. Aquesta és la mecànica del joc amb la casa completa.';
+        modalText.textContent = 'Has situat tots els personatges seguint la solució única. La Lluna comparteix la CUINA amb Antía, qui l\'ha trobat.';
         openModal();
       } else {
         showMsg('No és la solució correcta. Ho intentis de nou.', 'error');

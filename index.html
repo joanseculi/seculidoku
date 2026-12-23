@@ -7,32 +7,102 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header>
-    <h1>SECULIDOKU</h1>
-    <p>El misteri de la Lluna</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">SECULIDOKU</div>
+      <nav class="nav">
+        <a href="#comencio" class="nav-link">Començar</a>
+        <a href="#com funciona" class="nav-link">Com funciona</a>
+        <a href="#regles" class="nav-link">Regles</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="landing">
-    <div class="landing-card">
-      <h2>Què és Seculidoku?</h2>
-      <p>
-        La gata <strong>Lluna</strong> s'ha amagat en algun lloc de la casa. Has de reconstruir la posició de tots els membres de la família
-        a partir d'una disposició lògica espacial, sense asesinats ni víctimes humanes. És un joc de deducció pensat per jugar en família el dia de Nadal.
+  <section class="hero" id="comencio">
+    <div class="container hero-inner">
+      <div class="hero-badge">Joc de deducció familiar</div>
+      <h1 class="hero-title">La gata Lluna s'ha amagat.<br>Ajuda a trovar-la.</h1>
+      <p class="hero-sub">
+        Seculidoku és un joc de raonament espacial inspirat en Murdoku, però sense assassinats ni víctimes.
+        Col·loca els membres de la família al plànol de la casa i descubre qui ha trobat la Lluna.
       </p>
-      <h3>Regles bàsiques</h3>
-      <ul>
-        <li>Només pot haver-hi un personatge per fila i una per columna.</li>
-        <li>Els personatges només poden ocupar caselles buides (les caselles amb objectes estan bloquejades).</li>
-        <li>La Lluna és secreta: només es revela quan completes el joc correctament.</li>
-        <li>A l'habitació on està la Lluna hi ha exactament un altre personatge: qui l'ha trobat.</li>
-      </ul>
-      <div class="btns">
-        <a href="exemple.html" class="btn btn-sec">Veure exemple</a>
-        <a href="joc.html" class="btn">Juga al joc</a>
+      <div class="hero-actions">
+        <a href="exemple.html" class="btn btn-outline">Exemple (5×5)</a>
+        <a href="joc.html" class="btn btn-primary">Juga al joc (10×10)</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-value">10</span><span class="stat-label">personatges</span></div>
+        <div class="stat"><span class="stat-value">10×10</span><span class="stat-label">caselles</span></div>
+        <div class="stat"><span class="stat-value">1</span><span class="stat-label">solució única</span></div>
       </div>
     </div>
-  </main>
+  </section>
 
-  <script src="js/script.js"></script>
+  <section class="features" id="com funciona">
+    <div class="container">
+      <h2 class="section-title">Com funciona</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏠</div>
+          <h3>Plànol de la casa</h3>
+          <p>Una vista superior amb habitacions diferenciades: habitacions, saló, cuina, lavabo i patis.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Personatges</h3>
+          <p>Arrastra cada un a una casella. Només un per fila i una per columna.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Resol el misteri</h3>
+          <p>Quan tots estan ben colocats, la Lluna es revela i sap qui l'ha trobat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules" id="regles">
+    <div class="container">
+      <h2 class="section-title">Regles del joc</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <span class="rule-num">1</span>
+          <div>
+            <h4>Una per fila i columna</h4>
+            <p>Cap dos personatges poden compartir la mateixa fila o columna del tauler.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <span class="rule-num">2</span>
+          <div>
+            <h4>Caselles vàlides</h4>
+            <p>Només es poden ocupar caselles buides; les caselles amb mobles estan bloquejades.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <span class="rule-num">3</span>
+          <div>
+            <h4>La Lluna és secreta</h4>
+            <p>La seva posició no es revela fins que compleixi la solució correcta.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <span class="rule-num">4</span>
+          <div>
+            <h4>Qui l'ha trobat</h4>
+            <p>A l'habitació de la Lluna hi ha exactament un altre personatge: qui l'ha encontrat.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">SECULIDOKU</div>
+      <p class="footer-text">Joc web amb HTML5, CSS3 i JavaScript vanilla. Sense frameworks, sense dependències.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
