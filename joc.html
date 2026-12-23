@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seculidoku — Jugar</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <header>
@@ -22,7 +22,10 @@
     <section class="map">
       <div id="board" class="board"></div>
       <div id="msg" class="msg"></div>
-      <button id="check" class="btn">Comprova la solució</button>
+      <div class="actions">
+        <button id="reset" class="btn">Reiniciar</button>
+        <button id="check" class="btn btn-primary">Comprova la solució</button>
+      </div>
     </section>
 
     <aside class="panel clues-panel">

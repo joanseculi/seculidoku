@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seculidoku — Partida 2: el mòbil d'Anna</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -26,7 +26,10 @@
     <section class="map">
       <div id="board" class="board"></div>
       <div id="msg" class="msg"></div>
-      <button id="check" class="btn">Comprova la solució</button>
+      <div class="actions">
+        <button id="reset" class="btn">Reiniciar</button>
+        <button id="check" class="btn btn-primary">Comprova la solució</button>
+      </div>
     </section>
 
     <aside class="panel clues-panel">
@@ -190,6 +193,7 @@
     const charsEl = document.getElementById('chars');
     const msgEl = document.getElementById('msg');
     const checkBtn = document.getElementById('check');
+    const resetBtn = document.getElementById('reset');
     const modal = document.getElementById('modal');
     const modalTitle = document.getElementById('modal-title');
     const modalText = document.getElementById('modal-text');
@@ -468,6 +472,14 @@
 
     modalOk.addEventListener('click', closeModal);
     checkBtn.addEventListener('click', check);
+    resetBtn.addEventListener('click', resetGame);
+
+    function resetGame() {
+      CHARACTERS.forEach(ch => removeChar(ch.id));
+      msgEl.textContent = '';
+      msgEl.className = 'msg';
+      highlightConflicts();
+    }
 
     function init() {
       buildBoard();

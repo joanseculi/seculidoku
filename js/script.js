@@ -138,8 +138,8 @@ const boardEl = document.getElementById('board');
 const charsEl = document.getElementById('chars');
 const msgEl = document.getElementById('msg');
 const checkBtn = document.getElementById('check');
+const resetBtn = document.getElementById('reset');
 const modal = document.getElementById('modal');
-const modalTitle = document.getElementById('modal-title');
 const modalText = document.getElementById('modal-text');
 const modalOk = document.getElementById('modal-ok');
 
@@ -434,6 +434,14 @@ function closeModal() { modal.classList.add('hidden'); }
 
 modalOk.addEventListener('click', closeModal);
 checkBtn.addEventListener('click', check);
+resetBtn.addEventListener('click', resetGame);
+
+function resetGame() {
+  CHARACTERS.forEach(ch => removeChar(ch.id));
+  msgEl.textContent = '';
+  msgEl.className = 'msg';
+  highlightConflicts();
+}
 
 // ---------- Inicialització ----------
 function init() {
