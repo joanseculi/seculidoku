@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seculidoku — El misteri de la Lluna</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>SECULIDOKU</h1>
+    <p>El misteri de la Lluna</p>
+  </header>
+
+  <div class="board-wrap">
+    <aside class="panel chars-panel">
+      <h2>Personatges</h2>
+      <div id="chars" class="chars"></div>
+    </aside>
+
+    <section class="map">
+      <div id="board" class="board"></div>
+      <div id="msg" class="msg"></div>
+      <button id="check" class="btn">Comprova la solució</button>
+    </section>
+
+    <aside class="panel clues-panel">
+      <h2>Pistes</h2>
+      <div id="clues" class="clues">
+        <p><strong>Arrastra</strong> cada personatge a una casella buida del plànol.</p>
+        <p>Només un per fila i una per columna. Les caselles amb objectes (llit, armari, estanteria, sofà, taula, TV) <strong>no s'hi pot posar ningú</strong>.</p>
+        <p>Cada personatge té una pista de on haurà d'anar (per sota del seu nom). Clica un personatge ja colocat per treure'l.</p>
+        <p>La Lluna és secreta: no la reveals fins al final.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modal-title">?</h2>
+      <p id="modal-text"></p>
+      <button id="modal-ok" class="btn">Acceptar</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
