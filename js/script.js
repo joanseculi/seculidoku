@@ -73,6 +73,28 @@ const OBJECTS = [
 const BLOCKED = new Set();
 OBJECTS.forEach(o => o.cells.forEach(p => BLOCKED.add(`${p.r},${p.c}`)));
 
+// Arrays per validar l'adjacència ortogonal als objectes (4 caselles al voltant, sense diagonals)
+const LITS = [{ r: 1, c: 1 }, { r: 0, c: 6 }, { r: 0, c: 8 }, { r: 4, c: 0 }, { r: 7, c: 6 }];
+const SOFAS = [{ r: 0, c: 3 }, { r: 1, c: 4 }];
+const ARMARIS = [{ r: 1, c: 8 }, { r: 5, c: 0 }, { r: 4, c: 6 }, { r: 7, c: 0 }, { r: 7, c: 8 }];
+const TAULES = [{ r: 4, c: 4 }, { r: 5, c: 6 }];
+const TVS = [{ r: 8, c: 5 }];
+const ESTANTERIES = [{ r: 2, c: 0 }, { r: 1, c: 6 }, { r: 4, c: 8 }, { r: 5, c: 8 }, { r: 8, c: 1 }, { r: 8, c: 6 }, { r: 8, c: 8 }];
+function adj(o, r, c) { return Math.abs(o.r - r) + Math.abs(o.c - c) === 1; }
+function near(list, r, c) { return list.some(o => adj(o, r, c)); }
+const OBJ_OK = {
+  avi: (r, c) => near(LITS, r, c),
+  tiet: (r, c) => near(SOFAS, r, c),
+  anna: (r, c) => near(ARMARIS, r, c),
+  maria: (r, c) => near(TAULES, r, c),
+  biel: (r, c) => near(TAULES, r, c),
+  antia: (r, c) => near(TAULES, r, c),
+  ferran: (r, c) => near(TVS, r, c),
+  aleix: (r, c) => near(ARMARIS, r, c),
+  aina: (r, c) => near(ESTANTERIES, r, c),
+  lluna: () => true
+};
+
 // ---------- Personatges ----------
 const CHARACTERS = [
   { id: 'avi', nom: 'Avi', emoji: '👴', pista: 'al costat del llit' },
@@ -88,9 +110,9 @@ const CHARACTERS = [
 ];
 
 const CHAR_COLORS = {
-  avi: '#8d6e63', tiet: '#7986cb', anna: '#e57373', maria: '#ba68c8',
-  biel: '#4db6ac', antia: '#ff8a65', ferran: '#42a5f5', aleix: '#ffee58',
-  aina: '#aed581', lluna: '#ffd54f'
+  avi: '#6366f1', tiet: '#a855f7', anna: '#ec4899', maria: '#14b8a6',
+  biel: '#f59e0b', antia: '#ef4444', ferran: '#8b5cf6', aleix: '#3b82f6',
+  aina: '#10b981', lluna: '#eab308'
 };
 
 // Solució secreta vàlida: un ocupant per fila i per columna, cap en casella d'objecte.
@@ -348,23 +370,57 @@ function check() {
     return;
   }
 
-  let ok = true;
+  const rows = {}, cols = {};
   CHARACTERS.forEach(ch => {
     const p = placement[ch.id];
-    const s = SOLUCIO[ch.id];
-    if (!p || p.r !== s.r || p.c !== s.c) ok = false;
+    rows[p.r] = (rows[p.r] || 0) + 1;
+    cols[p.c] = (cols[p.c] || 0) + 1;
   });
 
-  if (ok) {
-    const llunaRoom = roomAt(SOLUCIO.lluna.r, SOLUCIO.lluna.c);
-    const trobat = CHARACTERS.find(ch => ch.id !== 'lluna' && roomAt(SOLUCIO[ch.id].r, SOLUCIO[ch.id].c) === llunaRoom);
-    const nomTrobat = trobat ? trobat.nom : '—';
-    modalTitle.textContent = 'Solució correcta!';
-    modalText.textContent = `Has situat tots els personatges. La Lluna estava al ${ROOM_NAMES[llunaRoom]} i qui l'ha trobat és ${nomTrobat}.`;
-    openModal();
-  } else {
-    showMsg('No és la solució correcta. Ho intentis de nou.', 'error');
+  for (const id of placedIds) {
+    const p = placement[id];
+    const nom = CHARACTERS.find(ch => ch.id === id).nom;
+    if (rows[p.r] > 1 || cols[p.c] > 1) {
+      showMsg(`${nom} comparteix fila o columna amb un altre personatge.`, 'error');
+      return;
+    }
+    if (BLOCKED.has(`${p.r},${p.c}`)) {
+      showMsg(`${nom} està en una casella amb objecte (no es pot ocupar).`, 'error');
+      return;
+    }
+    if (!OBJ_OK[id](p.r, p.c)) {
+      showMsg(`${nom} no està al costat del seu objecte (pista).`, 'error');
+      return;
+    }
   }
+
+  // Màxim 2 per estanca
+  const roomCount = {};
+  CHARACTERS.forEach(ch => {
+    const p = placement[ch.id];
+    const rm = roomAt(p.r, p.c);
+    roomCount[rm] = (roomCount[rm] || 0) + 1;
+  });
+  for (const rm in roomCount) {
+    if (roomCount[rm] > 2) {
+      showMsg(`Màxim 2 persones per habitació (${rm} té ${roomCount[rm]}).`, 'error');
+      return;
+    }
+  }
+
+  // La Lluna compara amb exactament una altra persona a la mateixa habitació
+  const llunaP = placement['lluna'];
+  const llunaRoom = roomAt(llunaP.r, llunaP.c);
+  const compartixen = placedIds.filter(id => id !== 'lluna' && roomAt(placement[id].r, placement[id].c) === llunaRoom);
+  if (compartixen.length !== 1) {
+    showMsg(`La Lluna ha de compartir habitació amb exactament una altra persona (actualment: ${compartixen.length}).`, 'error');
+    return;
+  }
+
+  const nomTrobat = CHARACTERS.find(ch => ch.id === compartixen[0]).nom;
+  modalTitle.textContent = 'Solució correcta!';
+  modalText.textContent = `Has situat tots els personatges. La Lluna estava al ${ROOM_NAMES[llunaRoom]} i qui l'ha trobat és ${nomTrobat}.`;
+  openModal();
 }
 
 function showMsg(text, kind) {
