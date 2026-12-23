@@ -148,13 +148,13 @@ header p { margin: 4px 0 0; font-size: 1rem; color: var(--gold); font-weight: 70
 .char.name { display: none; }
 
 .chars { display: flex; flex-direction: column; gap: 8px; }
-.char-slot { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border-radius: 6px; background: #faf6f0; cursor: grab; }
+.char-slot { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; border-radius: 6px; background: #faf6f0; cursor: grab; }
 .char-slot:active { cursor: grabbing; }
-.char-slot .char { position: static; width: auto; height: auto; min-width: 44px; font-size: 20px; border-width: 2px; box-shadow: none; transform: none; padding: 6px 8px; cursor: grab; }
+.char-slot .char { position: static; width: 100%; height: auto; min-width: unset; font-size: 20px; border-width: 2px; box-shadow: none; transform: none; padding: 6px 8px; cursor: grab; }
 .char-slot .char .char-head { gap: 5px; }
 .char-slot .char .emoji { font-size: 20px; }
 .char-slot .char .name { font-size: 12px; }
-.char-slot .char .hint { font-size: 9px; margin-top: 3px; }
+.char-slot .char .hint { font-size: 11px; margin-top: 3px; font-weight: 600; pointer-events: none; text-align: center; }
 .char-slot .char.dragging { position: fixed; width: var(--cell); height: var(--cell); font-size: 26px; border-width: 3px; box-shadow: 0 6px 16px rgba(0,0,0,0.25); padding: 4px; }
 
 .clues p { margin: 4px 0; font-size: 0.92rem; line-height: 1.5; color: #6d4c41; }
