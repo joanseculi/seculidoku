@@ -97,15 +97,15 @@ const CHAR_COLORS = {
 // La Lluna (PATI2) comparteix estança amb exactament un altre personatge (Aina).
 const SOLUCIO = {
   avi: { r: 0, c: 1 },
-  tiet: { r: 1, c: 5 },
-  anna: { r: 2, c: 7 },
-  maria: { r: 3, c: 0 },
-  biel: { r: 4, c: 3 },
-  antia: { r: 5, c: 4 },
-  ferran: { r: 6, c: 6 },
-  aleix: { r: 7, c: 2 },
-  aina: { r: 8, c: 9 },
-  lluna: { r: 9, c: 8 }
+  tiet: { r: 1, c: 3 },
+  anna: { r: 2, c: 8 },
+  maria: { r: 6, c: 6 },
+  biel: { r: 3, c: 4 },
+  antia: { r: 4, c: 5 },
+  ferran: { r: 7, c: 7 },
+  aleix: { r: 8, c: 0 },
+  aina: { r: 5, c: 9 },
+  lluna: { r: 9, c: 2 }
 };
 
 // Estat

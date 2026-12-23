@@ -371,9 +371,9 @@ Falta posar objectes, a la hab1 posa un llit i una estanteria, hab2 posa un llit
 ## SOLUCIO
 
 Personatge	Fila	Columna	Estança
-Avi	0	1	SALÓ
-Tiet	1	5	CUINA
-Anna	2	7	WC
+Avi	0	1	HAB1
+Tiet	1	5	SALO
+Anna	2	7	HAB2
 Maria	3	0	HAB1
 Biel	4	3	SALÓ
 Antía	5	4	WC
@@ -382,3 +382,16 @@ Aleix	7	2	PATI1
 Aina	8	9	PATI2
 Lluna	9	8	PATI2
 La Lluna està al PATI2 i comparteix habitació amb Aina (qui l'ha trobat). Cap casella coincideix amb un objecte (llit, armari, estanteria, sofà, taula o TV).
+
+
+PARTIDA 2 SOLUCIO:
+avi r 0 c 1 room HAB1
+tiet r 2 c 4 room SALÓ
+anna r 6 c 8 room WC
+maria r 1 c 0 room HAB1
+biel r 4 c 3 room SALÓ
+antia r 5 c 5 room SALÓ
+ferran r 7 c 7 room HAB5
+aleix r 3 c 6 room HAB2
+aina r 8 c 2 room PATI1
+lluna r 9 c 9 room PATI2
