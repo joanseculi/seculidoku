@@ -12,36 +12,26 @@
     <p>El misteri de la Lluna</p>
   </header>
 
-  <div class="board-wrap">
-    <aside class="panel chars-panel">
-      <h2>Personatges</h2>
-      <div id="chars" class="chars"></div>
-    </aside>
-
-    <section class="map">
-      <div id="board" class="board"></div>
-      <div id="msg" class="msg"></div>
-      <button id="check" class="btn">Comprova la solució</button>
-    </section>
-
-    <aside class="panel clues-panel">
-      <h2>Pistes</h2>
-      <div id="clues" class="clues">
-        <p><strong>Arrastra</strong> cada personatge a una casella buida del plànol.</p>
-        <p>Només un per fila i una per columna. Les caselles amb objectes (llit, armari, estanteria, sofà, taula, TV) <strong>no s'hi pot posar ningú</strong>.</p>
-        <p>Cada personatge té una pista de on haurà d'anar (per sota del seu nom). Clica un personatge ja colocat per treure'l.</p>
-        <p>La Lluna és secreta: no la reveals fins al final.</p>
+  <main class="landing">
+    <div class="landing-card">
+      <h2>Què és Seculidoku?</h2>
+      <p>
+        La gata <strong>Lluna</strong> s'ha amagat en algun lloc de la casa. Has de reconstruir la posició de tots els membres de la família
+        a partir d'una disposició lògica espacial, sense asesinats ni víctimes humanes. És un joc de deducció pensat per jugar en família el dia de Nadal.
+      </p>
+      <h3>Regles bàsiques</h3>
+      <ul>
+        <li>Només pot haver-hi un personatge per fila i una per columna.</li>
+        <li>Els personatges només poden ocupar caselles buides (les caselles amb objectes estan bloquejades).</li>
+        <li>La Lluna és secreta: només es revela quan completes el joc correctament.</li>
+        <li>A l'habitació on està la Lluna hi ha exactament un altre personatge: qui l'ha trobat.</li>
+      </ul>
+      <div class="btns">
+        <a href="exemple.html" class="btn btn-sec">Veure exemple</a>
+        <a href="joc.html" class="btn">Juga al joc</a>
       </div>
-    </aside>
-  </div>
-
-  <div id="modal" class="modal hidden">
-    <div class="modal-card">
-      <h2 id="modal-title">?</h2>
-      <p id="modal-text"></p>
-      <button id="modal-ok" class="btn">Acceptar</button>
     </div>
-  </div>
+  </main>
 
   <script src="js/script.js"></script>
 </body>
