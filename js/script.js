@@ -53,7 +53,7 @@ const OBJECTS = [
   { id: 'sofa1', nom: 'Sofà', emoji: '🛋️', room: 'SALÓ', cells: [{ r: 0, c: 3 }] },
   { id: 'sofa2', nom: 'Sofà', emoji: '🛋️', room: 'SALÓ', cells: [{ r: 1, c: 4 }] },
   { id: 'taula1', nom: 'Taula', emoji: '🪑', room: 'SALÓ', cells: [{ r: 4, c: 4 }] },
-  { id: 'tv1', nom: 'TV', emoji: '📺', room: 'SALÓ', cells: [{ r: 8, c: 4 }] },
+      { id: 'tv1', nom: 'TV', emoji: '📺', room: 'SALÓ', cells: [{ r: 8, c: 5 }] },
   { id: 'llit3', nom: 'Llit', emoji: '🛏️', room: 'HAB3', cells: [{ r: 0, c: 8 }] },
   { id: 'arm1', nom: 'Armari', emoji: '🗄️', room: 'HAB3', cells: [{ r: 1, c: 8 }] },
   { id: 'llit4', nom: 'Llit', emoji: '🛏️', room: 'HAB4', cells: [{ r: 4, c: 0 }] },
@@ -78,10 +78,10 @@ const CHARACTERS = [
   { id: 'avi', nom: 'Avi', emoji: '👴', pista: 'al costat del llit' },
   { id: 'tiet', nom: 'Tiet', emoji: '🧔', pista: 'al costat del sofà' },
   { id: 'anna', nom: 'Anna', emoji: '👩', pista: 'al costat de l\'armari' },
-  { id: 'maria', nom: 'Maria', emoji: '👩', pista: 'al costat del llit' },
+  { id: 'maria', nom: 'Maria', emoji: '👩', pista: 'al costat de la taula' },
   { id: 'biel', nom: 'Biel', emoji: '👦', pista: 'al costat de la taula' },
   { id: 'antia', nom: 'Antía', emoji: '👧', pista: 'al costat de la taula' },
-  { id: 'ferran', nom: 'Ferrán', emoji: '👨', pista: 'al costat del llit' },
+  { id: 'ferran', nom: 'Ferrán', emoji: '👨', pista: 'al costat de la TV' },
   { id: 'aleix', nom: 'Aleix', emoji: '👦', pista: 'al costat de l\'armari' },
   { id: 'aina', nom: 'Aina', emoji: '👧', pista: 'al costat de l\'estanteria' },
   { id: 'lluna', nom: 'Lluna', emoji: '🐈', pista: 'amagada (no la reveals)' }
@@ -101,10 +101,10 @@ const SOLUCIO = {
   anna: { r: 2, c: 8 },
   maria: { r: 6, c: 6 },
   biel: { r: 3, c: 4 },
-  antia: { r: 4, c: 5 },
-  ferran: { r: 7, c: 7 },
+  antia: { r: 5, c: 7 },
+  ferran: { r: 7, c: 5 },
   aleix: { r: 8, c: 0 },
-  aina: { r: 5, c: 9 },
+  aina: { r: 4, c: 9 },
   lluna: { r: 9, c: 2 }
 };
 

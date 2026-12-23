@@ -395,3 +395,33 @@ ferran r 7 c 7 room HAB5
 aleix r 3 c 6 room HAB2
 aina r 8 c 2 room PATI1
 lluna r 9 c 9 room PATI2
+
+
+Actualitzat. Les dues solucions ara compleixen: una persona per fila i columna, adjacència ortogonal als objectes (4 caselles al voltant, sense diagonals), cap en casella amb objecte, i màxim 2 persones per habitació.
+Partida 1 — cercar la Lluna (joc.html):
+Personatge	Fila	Columna	Estança
+Avi	0	1	HAB1
+Tiet	1	3	SALÓ
+Anna	2	8	HAB3
+Maria	6	6	CUINA  al costat de la taula
+Biel	3	4	SALÓ
+Antía	5	7	CUINA
+Ferrán	7	5	HALL al costat de la TV, i posa la TV a fila 8 col 5
+Aleix	8	0	PATI1
+Aina	4	9	WC
+Lluna	9	2	PATI1
+Lluna és al PATI1 i comparteix amb Aleix (qui l'ha trobat). Màxim 2 per habitació.
+Partida 2 — cercar el mòbul d'Anna (partida2.html):
+Personatge	Fila	Columna	Estança
+Avi	0	1	HAB1
+Tiet	2	4	SALÓ  
+Anna	6	8	WC (ha de dir al costat de l'estanteria)
+Maria	1	0	HAB1
+Biel	4	3	SALÓ
+Antía	5	7	CUINA
+Ferrán	7	5	HALL
+Aleix	3	6	HAB2
+Aina	8	2	PATI1
+Lluna	9	9	PATI2
+El mòbul d'Anna està al (2,8) WC; Anna està al WC (6,8), mateixa habitació que el mòbul. Màxim 2 per habitació.
+Obriu index.html per triar partida. JavaScript sintaxi OK.
