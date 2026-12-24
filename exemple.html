@@ -45,9 +45,9 @@
         <table>
           <tr><td>Anna</td><td>Fila 0 · Columna 0 · HAB1</td></tr>
           <tr><td>Biel</td><td>Fila 1 · Columna 2 · HAB2</td></tr>
-          <tr><td>Antía</td><td>Fila 2 · Columna 4 · CUINA</td></tr>
+          <tr><td>Antía</td><td>Fila 4 · Columna 3 · CUINA</td></tr>
           <tr><td>Tiet</td><td>Fila 3 · Columna 1 · SALÓ</td></tr>
-          <tr><td>Lluna</td><td>Fila 4 · Columna 3 · CUINA</td></tr>
+          <tr><td>Lluna</td><td>Fila 2 · Columna 4 · CUINA</td></tr>
         </table>
         <p style="margin:8px 0 0"><strong>Qui l'ha trobat:</strong> Antía (comparteix la CUINA amb la Lluna).</p>
       </div>
@@ -94,16 +94,17 @@
       { r:0, c:2, emoji:'🛋️', nom:'Sofà' },
       { r:1, c:3, emoji:'🪑', nom:'Taula' },
       { r:3, c:0, emoji:'🪑', nom:'Taula' },
-      { r:3, c:4, emoji:'🗄️', nom:'Armari' }
+      { r:3, c:4, emoji:'🗄️', nom:'Armari' },
+      { r:4, c:4, emoji:'📚', nom:'Estanteria' }
     ];
     const BLOCKED = new Set(OBJECTS.map(o => `${o.r},${o.c}`));
 
     const CHARACTERS = [
-      { id:'anna', nom:'Anna', emoji:'👩', pista:'al costat del llit', sol:{r:0,c:0} },
+      { id:'anna', nom:'Anna', emoji:'👩', pista:'al costat del llit hab1', sol:{r:0,c:0} },
       { id:'biel', nom:'Biel', emoji:'👦', pista:'al costat del sofà', sol:{r:1,c:2} },
-      { id:'antia', nom:'Antía', emoji:'👧', pista:'al costat de l\'armari', sol:{r:2,c:4} },
+      { id:'antia', nom:'Antía', emoji:'👧', pista:'al costat de l\'estanteria', sol:{r:4,c:3} },
       { id:'tiet', nom:'Tiet', emoji:'🧔', pista:'al costat de la taula', sol:{r:3,c:1} },
-      { id:'lluna', nom:'Lluna', emoji:'🐈', pista:'amagada (no la reveals)', sol:{r:4,c:3} }
+      { id:'lluna', nom:'Lluna', emoji:'🐈', pista:'', sol:{r:2,c:4} }
     ];
 
     const placement = {};
