@@ -51,9 +51,9 @@ const OBJECTS = [
   { id: 'llit2', nom: 'Llit', emoji: '🛏️', room: 'HAB2', cells: [{ r: 0, c: 6 }] },
   { id: 'est2', nom: 'Estanteria', emoji: '📚', room: 'HAB2', cells: [{ r: 1, c: 6 }] },
   { id: 'sofa1', nom: 'Sofà', emoji: '🛋️', room: 'SALÓ', cells: [{ r: 0, c: 3 }] },
-  { id: 'sofa2', nom: 'Sofà', emoji: '🛋️', room: 'SALÓ', cells: [{ r: 1, c: 4 }] },
+  { id: 'planta1', nom: 'Planta', emoji: '🌱', room: 'SALÓ', cells: [{ r: 1, c: 4 }] },
   { id: 'taula1', nom: 'Taula', emoji: '🪑', room: 'SALÓ', cells: [{ r: 4, c: 4 }] },
-      { id: 'tv1', nom: 'TV', emoji: '📺', room: 'SALÓ', cells: [{ r: 8, c: 5 }] },
+  { id: 'tv1', nom: 'TV', emoji: '📺', room: 'SALÓ', cells: [{ r: 8, c: 5 }] },
   { id: 'llit3', nom: 'Llit', emoji: '🛏️', room: 'HAB3', cells: [{ r: 0, c: 8 }] },
   { id: 'arm1', nom: 'Armari', emoji: '🗄️', room: 'HAB3', cells: [{ r: 1, c: 8 }] },
   { id: 'llit4', nom: 'Llit', emoji: '🛏️', room: 'HAB4', cells: [{ r: 4, c: 0 }] },
@@ -75,7 +75,8 @@ OBJECTS.forEach(o => o.cells.forEach(p => BLOCKED.add(`${p.r},${p.c}`)));
 
 // Arrays per validar l'adjacència ortogonal als objectes (4 caselles al voltant, sense diagonals)
 const LITS = [{ r: 1, c: 1 }, { r: 0, c: 6 }, { r: 0, c: 8 }, { r: 4, c: 0 }, { r: 7, c: 6 }];
-const SOFAS = [{ r: 0, c: 3 }, { r: 1, c: 4 }];
+const SOFAS = [{ r: 0, c: 3 }];
+const PLANTES = [{ r: 1, c: 4 }];
 const ARMARIS = [{ r: 1, c: 8 }, { r: 5, c: 0 }, { r: 4, c: 6 }, { r: 7, c: 0 }, { r: 7, c: 8 }];
 const TAULES = [{ r: 4, c: 4 }, { r: 5, c: 6 }];
 const TVS = [{ r: 8, c: 5 }];
@@ -97,10 +98,10 @@ const OBJ_OK = {
 
 // ---------- Personatges ----------
 const CHARACTERS = [
-  { id: 'avi', nom: 'Avi', emoji: '👴', pista: 'al costat del llit' },
-  { id: 'tiet', nom: 'Tiet', emoji: '🧔', pista: 'al costat del sofà' },
-  { id: 'anna', nom: 'Anna', emoji: '👩', pista: 'al costat de l\'armari' },
-  { id: 'maria', nom: 'Maria', emoji: '👩', pista: 'al costat de la taula' },
+  { id: 'avi', nom: 'Avi', emoji: '👴', pista: 'al costat del llit Hab1' },
+  { id: 'tiet', nom: 'Tiet', emoji: '🧔', pista: 'al sur del sofà' },
+  { id: 'anna', nom: 'Anna', emoji: '👩', pista: 'al costat armari Hab3' },
+  { id: 'maria', nom: 'Maria', emoji: '👩', pista: 'al costat de la taula Cuina' },
   { id: 'biel', nom: 'Biel', emoji: '👦', pista: 'al costat de la taula' },
   { id: 'antia', nom: 'Antía', emoji: '👧', pista: 'al costat de la taula' },
   { id: 'ferran', nom: 'Ferrán', emoji: '👨', pista: 'al costat de la TV' },
