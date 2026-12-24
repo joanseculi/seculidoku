@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seculidoku — Jugar</title>
+  <title>Seculidoku — Partida 1: 6×6</title>
   <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
-  <header>
-    <h1>SECULIDOKU</h1>
-    <p>El misteri de la Lluna</p>
-    <a href="index.html" class="back">&larr; Tornar a l'inici</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">SECULIDOKU</div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">&larr; Tornar a l'inici</a>
+      </nav>
+    </div>
   </header>
 
   <div class="board-wrap">
     <aside class="panel chars-panel">
       <h2>Personatges</h2>
       <div id="chars" class="chars"></div>
+      <p class="intro">Partida de iniciació — tauler 6×6, 6 personatges.</p>
     </aside>
 
     <section class="map">
@@ -30,11 +34,11 @@
 
     <aside class="panel clues-panel">
       <h2>Pistes</h2>
-      <div id="clues" class="clues">
-        <p><strong>Arrastra</strong> cada personatge a una casella buida del plànol.</p>
-        <p>Només un per fila i una per columna. Les caselles amb objectes (llit, armari, estanteria, sofà, taula, TV) <strong>no s'hi pot posar ningú</strong>.</p>
-        <p>Cada personatge té una pista de on haurà d'anar (per sota del seu nom). Clica un personatge ja colocat per treure'l.</p>
-        <p>La Lluna és secreta: no la reveals fins al final.</p>
+      <div class="clues">
+        <p><strong>Objectiu:</strong> col·locà els 6 personatges en caselles buides, una per fila i una per columna.</p>
+        <p>Les caselles amb mobles (llit, armari, estanteria, sofà, taula) <strong>no s'hi pot posar ningú</strong>.</p>
+        <p>Cada personatge té una pista de on hauria d'anar (text per sota del nom).</p>
+        <p>Quan creu que està bé, premeu <strong>Comprova la solució</strong>.</p>
       </div>
     </aside>
   </div>
@@ -47,7 +51,421 @@
     </div>
   </div>
 
-  <script src="js/script.js"></script>
+  <script>
+    const CELL = 56;
+    const GAP = 4;
+    const COLS = 6;
+    const ROWS = 6;
+
+    const ROOM_GRID = [
+      ['HAB1','HAB1','HAB2','HAB2','SALÓ','SALÓ'],
+      ['HAB1','HAB1','HAB2','HAB2','SALÓ','SALÓ'],
+      ['CUINA','CUINA','HAB3','HAB3','HALL','HALL'],
+      ['CUINA','CUINA','HAB3','HAB3','PATI1','PATI1'],
+      ['WC','WC','PATI2','PATI2','HAB5','HAB5'],
+      ['WC','WC','PATI2','PATI2','HAB5','HAB5']
+    ];
+
+    const ROOM_COLORS = {
+      HAB1: '#fff7e6', SALÓ: '#ffe4b5', HAB2: '#fde2e4', HAB3: '#e6f7ff',
+      CUINA: '#e0f2f1', WC: '#f3e5f5', PATI1: '#e8f5e9', PATI2: '#fff3e0',
+      HAB5: '#fce4ec', HALL: '#eceff1'
+    };
+
+    const ROOM_LABELS = {
+      HAB1: 'HAB1', SALÓ: 'SALÓ', HAB2: 'HAB2', HAB3: 'HAB3',
+      CUINA: 'CUINA', WC: 'WC', PATI1: 'PATI1', PATI2: 'PATI2',
+      HAB5: 'HAB5', HALL: 'HALL'
+    };
+
+    const ROOM_NAMES = {
+      HAB1: 'habitació 1', SALÓ: 'saló', HAB2: 'habitació 2', HAB3: 'habitació 3',
+      CUINA: 'cuina', WC: 'lavabo', PATI1: 'pati 1', PATI2: 'pati 2',
+      HAB5: 'habitació 5', HALL: 'hall'
+    };
+
+    function bandIndex(bands, v) {
+      for (let i = 0; i < bands.length; i++) {
+        const [a, b] = bands[i];
+        if (v >= a && v <= b) return i;
+      }
+      return -1;
+    }
+
+    function roomAt(r, c) {
+      const ri = bandIndex(ROW_BANDS, r);
+      const ci = bandIndex(COL_BANDS, c);
+      return ROOM_GRID[ri][ci];
+    }
+
+    const ROW_BANDS = [[0, 1], [2, 3], [4, 5]];
+    const COL_BANDS = [[0, 1], [2, 3], [4, 5]];
+
+    const OBJECTS = [
+      { id: 'llit1', nom: 'Llit', emoji: '🛏️', room: 'HAB1', cells: [{ r: 0, c: 1 }] },
+      { id: 'est1', nom: 'Estanteria', emoji: '📚', room: 'HAB1', cells: [{ r: 1, c: 0 }] },
+      { id: 'sofa1', nom: 'Sofà', emoji: '🛋️', room: 'SALÓ', cells: [{ r: 0, c: 4 }] },
+      { id: 'taula1', nom: 'Taula', emoji: '🍽️', room: 'SALÓ', cells: [{ r: 1, c: 5 }] },
+      { id: 'llit2', nom: 'Llit', emoji: '🛏️', room: 'HAB2', cells: [{ r: 0, c: 5 }] },
+      { id: 'arm1', nom: 'Armari', emoji: '🗄️', room: 'HAB2', cells: [{ r: 1, c: 4 }] },
+      { id: 'arm2', nom: 'Armari', emoji: '🗄️', room: 'CUINA', cells: [{ r: 2, c: 2 }] },
+      { id: 'taula2', nom: 'Taula', emoji: '🍽️', room: 'CUINA', cells: [{ r: 3, c: 3 }] },
+      { id: 'est2', nom: 'Estanteria', emoji: '📚', room: 'WC', cells: [{ r: 4, c: 0 }] },
+      { id: 'est3', nom: 'Estanteria', emoji: '📚', room: 'PATI2', cells: [{ r: 4, c: 4 }] },
+      { id: 'llit3', nom: 'Llit', emoji: '🛏️', room: 'HAB5', cells: [{ r: 5, c: 5 }] }
+    ];
+
+    const BLOCKED = new Set();
+    OBJECTS.forEach(o => o.cells.forEach(p => BLOCKED.add(`${p.r},${p.c}`)));
+
+    const LITS = [{ r: 0, c: 1 }, { r: 0, c: 5 }, { r: 5, c: 5 }];
+    const SOFAS = [{ r: 0, c: 4 }];
+    const ARMARIS = [{ r: 1, c: 4 }, { r: 2, c: 2 }];
+    const TAULES = [{ r: 1, c: 5 }, { r: 3, c: 3 }];
+    const ESTANTERIES = [{ r: 1, c: 0 }, { r: 4, c: 0 }, { r: 4, c: 4 }];
+    function adj(o, r, c) { return Math.abs(o.r - r) + Math.abs(o.c - c) === 1; }
+    function near(list, r, c) { return list.some(o => adj(o, r, c)); }
+    const OBJ_OK = {
+      avi: (r, c) => near(LITS, r, c),
+      tiet: (r, c) => near(SOFAS, r, c),
+      anna: (r, c) => near(ARMARIS, r, c),
+      maria: (r, c) => near(TAULES, r, c),
+      biel: (r, c) => near(TAULES, r, c),
+      lluna: () => true
+    };
+
+    const CHAR_COLORS = {
+      avi: '#6366f1', tiet: '#a855f7', anna: '#ec4899', maria: '#14b8a6',
+      biel: '#f59e0b', lluna: '#eab308'
+    };
+
+    const CHARACTERS = [
+      { id: 'avi', nom: 'Avi', emoji: '👴', pista: 'al costat del llit' },
+      { id: 'tiet', nom: 'Tiet', emoji: '🧔', pista: 'al costat del sofà' },
+      { id: 'anna', nom: 'Anna', emoji: '👩', pista: 'al costat de l\'armari' },
+      { id: 'maria', nom: 'Maria', emoji: '👩', pista: 'al costat de l\'estanteria' },
+      { id: 'biel', nom: 'Biel', emoji: '👦', pista: 'al costat de la taula' },
+      { id: 'lluna', nom: 'Lluna', emoji: '🐈', pista: 'amagada (no la reveals)' }
+    ];
+
+    const SOLUCIO = {
+      avi: { r: 1, c: 1 },
+      tiet: { r: 0, c: 5 },
+      anna: { r: 3, c: 2 },
+      biel: { r: 4, c: 3 },
+      maria: { r: 5, c: 0 },
+      lluna: { r: 2, c: 4 }
+    };
+
+    const placement = {};
+    const gridOcc = {};
+
+    const boardEl = document.getElementById('board');
+    const charsEl = document.getElementById('chars');
+    const msgEl = document.getElementById('msg');
+    const checkBtn = document.getElementById('check');
+    const resetBtn = document.getElementById('reset');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const modalOk = document.getElementById('modal-ok');
+
+    function buildBoard() {
+      boardEl.style.gridTemplateColumns = `repeat(${COLS}, ${CELL}px)`;
+      boardEl.style.gridTemplateRows = `repeat(${ROWS}, ${CELL}px)`;
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          const room = roomAt(r, c);
+          cell.dataset.room = room;
+          cell.style.backgroundColor = ROOM_COLORS[room] || '#fff';
+
+          const label = document.createElement('span');
+          label.className = 'room-label';
+          label.textContent = ROOM_LABELS[room];
+          cell.appendChild(label);
+
+          if (BLOCKED.has(`${r},${c}`)) {
+            cell.classList.add('blocked');
+            const obj = OBJECTS.find(o => o.cells.some(p => p.r === r && p.c === c));
+            if (obj) {
+              const oEl = document.createElement('span');
+              oEl.className = 'object';
+              oEl.textContent = obj.emoji;
+              cell.appendChild(oEl);
+              const nEl = document.createElement('span');
+              nEl.className = 'object-name';
+              nEl.textContent = obj.nom;
+              cell.appendChild(nEl);
+            }
+          }
+
+          boardEl.appendChild(cell);
+        }
+      }
+    }
+
+    function cellKey(r, c) { return `${r},${c}`; }
+    function cellEl(r, c) { return boardEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); }
+
+    function createCharEl(ch) {
+      const el = document.createElement('div');
+      el.className = 'char';
+      el.dataset.id = ch.id;
+      el.style.borderColor = CHAR_COLORS[ch.id] || CHAR_COLORS.lluna;
+      el.innerHTML = `<div class="char-head"><span class="emoji">${ch.emoji}</span><span class="name">${ch.nom}</span></div><span class="hint">${ch.pista}</span>`;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (justDragged) return;
+        if (!placement[ch.id]) return;
+        removeChar(ch.id);
+        highlightConflicts();
+      });
+      return el;
+    }
+
+    function renderChars() {
+      charsEl.innerHTML = '';
+      CHARACTERS.forEach(ch => {
+        const slot = document.createElement('div');
+        slot.className = 'char-slot';
+        slot.dataset.id = ch.id;
+        const el = createCharEl(ch);
+        el.classList.add('palette');
+        slot.appendChild(el);
+        charsEl.appendChild(slot);
+      });
+    }
+
+    function placeCharOnBoard(id, r, c) {
+      const el = document.querySelector(`.char[data-id="${id}"]`);
+      if (!el) return;
+      const old = placement[id];
+      if (old) delete gridOcc[cellKey(old.r, old.c)];
+
+      const cell = cellEl(r, c);
+      el.classList.remove('palette');
+      el.classList.add('inboard');
+      cell.appendChild(el);
+      el.style.position = 'absolute';
+      el.style.left = '0';
+      el.style.top = '0';
+      el.style.width = '100%';
+      el.style.height = '100%';
+      el.style.borderColor = CHAR_COLORS[id] || '#8d6e63';
+      el.style.zIndex = '10';
+
+      placement[id] = { r, c };
+      gridOcc[cellKey(r, c)] = id;
+    }
+
+    function removeChar(id) {
+      const el = document.querySelector(`.char[data-id="${id}"]`);
+      if (!el) return;
+      const p = placement[id];
+      if (p) delete gridOcc[cellKey(p.r, p.c)];
+      delete placement[id];
+      el.classList.remove('inboard');
+      el.classList.add('palette');
+      const slot = document.querySelector(`.char-slot[data-id="${id}"]`);
+      if (slot) slot.appendChild(el);
+      el.style.position = '';
+      el.style.left = '';
+      el.style.top = '';
+      el.style.width = '';
+      el.style.height = '';
+      el.style.zIndex = '';
+    }
+
+    let dragId = null;
+    let justDragged = false;
+
+    function onPointerDown(e) {
+      const el = e.currentTarget;
+      const id = el.dataset.id;
+      if (dragId !== null) return;
+      dragId = id;
+      el.classList.add('dragging');
+      justDragged = false;
+    }
+
+    function onPointerMove(e) {
+      if (dragId === null) return;
+      justDragged = true;
+      const el = document.querySelector(`.char[data-id="${dragId}"]`);
+      el.style.position = 'fixed';
+      el.style.left = (e.clientX - CELL / 2) + 'px';
+      el.style.top = (e.clientY - CELL / 2) + 'px';
+      el.style.width = CELL + 'px';
+      el.style.height = CELL + 'px';
+      el.style.zIndex = 30;
+    }
+
+    function cellFromPoint(x, y) {
+      const boardRect = boardEl.getBoundingClientRect();
+      if (x < boardRect.left || x > boardRect.right || y < boardRect.top || y > boardRect.bottom) return null;
+      const c = Math.floor((x - boardRect.left) / (CELL + GAP));
+      const r = Math.floor((y - boardRect.top) / (CELL + GAP));
+      if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return null;
+      return { r, c };
+    }
+
+    function onPointerUp(e) {
+      if (dragId === null) return;
+      const el = document.querySelector(`.char[data-id="${dragId}"]`);
+      const target = cellFromPoint(e.clientX, e.clientY);
+
+      el.classList.remove('dragging');
+      el.style.position = '';
+      el.style.left = '';
+      el.style.top = '';
+      el.style.width = '';
+      el.style.height = '';
+      el.style.zIndex = '';
+
+      const id = dragId;
+      dragId = null;
+      justDragged = false;
+
+      if (target) {
+        const { r, c } = target;
+        if (BLOCKED.has(`${r},${c}`)) {
+          removeChar(id);
+        } else {
+          const occId = gridOcc[cellKey(r, c)];
+          if (occId && occId !== id) {
+            const origin = placement[id];
+            if (origin) {
+              placeCharOnBoard(occId, origin.r, origin.c);
+              placeCharOnBoard(id, r, c);
+            } else {
+              removeChar(occId);
+              placeCharOnBoard(id, r, c);
+            }
+          } else {
+            placeCharOnBoard(id, r, c);
+          }
+        }
+      } else {
+        removeChar(id);
+      }
+
+      highlightConflicts();
+    }
+
+    function highlightConflicts() {
+      const rows = {}, cols = {};
+      CHARACTERS.forEach(ch => {
+        const p = placement[ch.id];
+        if (!p) return;
+        rows[p.r] = (rows[p.r] || 0) + 1;
+        cols[p.c] = (cols[p.c] || 0) + 1;
+      });
+      document.querySelectorAll('.cell').forEach(cell => {
+        const r = +cell.dataset.r, c = +cell.dataset.c;
+        const occ = gridOcc[cellKey(r, c)];
+        if (!occ) { cell.classList.remove('conflict'); return; }
+        const bad = (rows[r] > 1) || (cols[c] > 1);
+        cell.classList.toggle('conflict', bad);
+      });
+    }
+
+    function check() {
+      const placedIds = CHARACTERS.map(ch => ch.id).filter(id => placement[id]);
+      if (placedIds.length < CHARACTERS.length) {
+        showMsg('Falten personatges per col·locar.', 'warn');
+        return;
+      }
+
+      const rows = {}, cols = {};
+      CHARACTERS.forEach(ch => {
+        const p = placement[ch.id];
+        rows[p.r] = (rows[p.r] || 0) + 1;
+        cols[p.c] = (cols[p.c] || 0) + 1;
+      });
+
+      for (const id of placedIds) {
+        const p = placement[id];
+        const nom = CHARACTERS.find(ch => ch.id === id).nom;
+        if (rows[p.r] > 1 || cols[p.c] > 1) {
+          showMsg(`${nom} comparteix fila o columna amb un altre personatge.`, 'error');
+          return;
+        }
+        if (BLOCKED.has(`${p.r},${p.c}`)) {
+          showMsg(`${nom} està en una casella amb objecte (no es pot ocupar).`, 'error');
+          return;
+        }
+        if (!OBJ_OK[id](p.r, p.c)) {
+          showMsg(`${nom} no està al costat del seu objecte (pista).`, 'error');
+          return;
+        }
+      }
+
+      const roomCount = {};
+      CHARACTERS.forEach(ch => {
+        const p = placement[ch.id];
+        const rm = roomAt(p.r, p.c);
+        roomCount[rm] = (roomCount[rm] || 0) + 1;
+      });
+      for (const rm in roomCount) {
+        if (roomCount[rm] > 2) {
+          showMsg(`Màxim 2 persones per habitació (${rm} té ${roomCount[rm]}).`, 'error');
+          return;
+        }
+      }
+
+      const llunaP = placement['lluna'];
+      const llunaRoom = roomAt(llunaP.r, llunaP.c);
+      const compartixen = placedIds.filter(id => id !== 'lluna' && roomAt(placement[id].r, placement[id].c) === llunaRoom);
+      if (compartixen.length !== 1) {
+        showMsg(`La Lluna ha de compartir habitació amb exactament una altra persona (actualment: ${compartixen.length}).`, 'error');
+        return;
+      }
+
+      const nomTrobat = CHARACTERS.find(ch => ch.id === compartixen[0]).nom;
+      modalTitle.textContent = 'Solució correcta!';
+      modalText.textContent = `Has situat tots els personatges. La Lluna estava al ${ROOM_NAMES[llunaRoom]} i qui l'ha trobat és ${nomTrobat}.`;
+      openModal();
+    }
+
+    function showMsg(text, kind) {
+      msgEl.textContent = text;
+      msgEl.className = 'msg ' + kind;
+      setTimeout(() => { msgEl.textContent = ''; msgEl.className = 'msg'; }, 5000);
+    }
+
+    function openModal() { modal.classList.remove('hidden'); }
+    function closeModal() { modal.classList.add('hidden'); }
+
+    modalOk.addEventListener('click', closeModal);
+    checkBtn.addEventListener('click', check);
+    resetBtn.addEventListener('click', resetGame);
+
+    function resetGame() {
+      CHARACTERS.forEach(ch => removeChar(ch.id));
+      msgEl.textContent = '';
+      msgEl.className = 'msg';
+      highlightConflicts();
+    }
+
+    function init() {
+      buildBoard();
+      renderChars();
+
+      CHARACTERS.forEach(ch => {
+        const el = document.querySelector(`.char[data-id="${ch.id}"]`);
+        el.addEventListener('pointerdown', onPointerDown);
+      });
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+    }
+
+    init();
+  </script>
 
   <footer class="site-footer">
     <div class="container footer-inner">

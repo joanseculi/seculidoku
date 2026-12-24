@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seculidoku — Exemple</title>
+  <title>Seculidoku — Partida 0</title>
   <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
@@ -33,23 +33,12 @@
     </section>
 
     <aside class="panel clues-panel">
-      <h2>Instruccions</h2>
+      <h2>Pistes</h2>
       <div class="clues">
         <p><strong>Objectiu:</strong> col·locà els 5 personatges en caselles buides, una per fila i una per columna.</p>
-        <p>Les caselles amb objectes (sofà, taula, llit, armari) <strong>no s'hi pot posar ningú</strong>.</p>
+        <p>Les caselles amb objectes (sofà, taula, llit, armari, estanteria) <strong>no s'hi pot posar ningú</strong>.</p>
         <p>Cada personatge té una pista de on hauria d'anar (text per sota del nom).</p>
-        <p>Quan creu que està bé, premeu <strong>Comprova l'exemple</strong>.</p>
-      </div>
-      <div class="solucio">
-        <h4>Solució vàlida</h4>
-        <table>
-          <tr><td>Anna</td><td>Fila 0 · Columna 0 · HAB1</td></tr>
-          <tr><td>Biel</td><td>Fila 1 · Columna 2 · HAB2</td></tr>
-          <tr><td>Antía</td><td>Fila 4 · Columna 3 · CUINA</td></tr>
-          <tr><td>Tiet</td><td>Fila 3 · Columna 1 · SALÓ</td></tr>
-          <tr><td>Lluna</td><td>Fila 2 · Columna 4 · CUINA</td></tr>
-        </table>
-        <p style="margin:8px 0 0"><strong>Qui l'ha trobat:</strong> Antía (comparteix la CUINA amb la Lluna).</p>
+        <p>Quan creu que està bé, premeu <strong>Comprova la solució</strong>.</p>
       </div>
     </aside>
   </div>
@@ -92,8 +81,8 @@
     const OBJECTS = [
       { r:0, c:1, emoji:'🛏️', nom:'Llit' },
       { r:0, c:2, emoji:'🛋️', nom:'Sofà' },
-      { r:1, c:3, emoji:'🪑', nom:'Taula' },
-      { r:3, c:0, emoji:'🪑', nom:'Taula' },
+      { r:1, c:3, emoji:'🍽️', nom:'Taula' },
+      { r:3, c:0, emoji:'🍽️', nom:'Taula' },
       { r:3, c:4, emoji:'🗄️', nom:'Armari' },
       { r:4, c:4, emoji:'📚', nom:'Estanteria' }
     ];
@@ -274,11 +263,11 @@
         if (!p || p.r !== ch.sol.r || p.c !== ch.sol.c) ok = false;
       });
       if (ok) {
-        modalTitle.textContent = 'Exemple resolt correctament!';
-        modalText.textContent = 'Has situat tots els personatges seguint la solució única. La Lluna comparteix la CUINA amb Antía, qui l\'ha trobat.';
+        modalTitle.textContent = 'Partida 0 resolta correctament!';
+        modalText.textContent = 'Has situat tots els personatges. La Lluna comparteix la CUINA amb Antía, qui l\'ha trobat.';
         openModal();
       } else {
-        showMsg('No és la solució correcta. Ho intentis de nou.', 'error');
+        showMsg('No és la solució correcta. Intenta-ho de nou.', 'error');
       }
     }
     function showMsg(text, kind) {
