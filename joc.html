@@ -20,7 +20,7 @@
     <aside class="panel chars-panel">
       <h2>Personatges</h2>
       <div id="chars" class="chars"></div>
-      <p class="intro">Partida de iniciació — tauler 6×6, 6 personatges.</p>
+      <p class="intro">Partida 1 — Tauler 6×6, 6 personatges.</p>
     </aside>
 
     <section class="map">
@@ -57,31 +57,28 @@
     const COLS = 6;
     const ROWS = 6;
 
+    // 4 estacions de 3x3 cada una
+    const ROW_BANDS = [[0, 2], [3, 5]];
+    const COL_BANDS = [[0, 2], [3, 5]];
+
     const ROOM_GRID = [
-      ['HAB1','HAB1','HAB2','HAB2','SALÓ','SALÓ'],
-      ['HAB1','HAB1','HAB2','HAB2','SALÓ','SALÓ'],
-      ['CUINA','CUINA','HAB3','HAB3','HALL','HALL'],
-      ['CUINA','CUINA','HAB3','HAB3','PATI1','PATI1'],
-      ['WC','WC','PATI2','PATI2','HAB5','HAB5'],
-      ['WC','WC','PATI2','PATI2','HAB5','HAB5']
+      ['HAB1', 'HAB2'],
+      ['SALÓ', 'CUINA']
     ];
 
     const ROOM_COLORS = {
-      HAB1: '#fff7e6', SALÓ: '#ffe4b5', HAB2: '#fde2e4', HAB3: '#e6f7ff',
-      CUINA: '#e0f2f1', WC: '#f3e5f5', PATI1: '#e8f5e9', PATI2: '#fff3e0',
-      HAB5: '#fce4ec', HALL: '#eceff1'
+      HAB1: 'rgb(255, 231, 180)',
+      SALÓ: 'rgb(209, 253, 250)',
+      HAB2: 'rgb(253, 197, 201)',
+      CUINA: 'rgb(181, 227, 249)'
     };
 
     const ROOM_LABELS = {
-      HAB1: 'HAB1', SALÓ: 'SALÓ', HAB2: 'HAB2', HAB3: 'HAB3',
-      CUINA: 'CUINA', WC: 'WC', PATI1: 'PATI1', PATI2: 'PATI2',
-      HAB5: 'HAB5', HALL: 'HALL'
+      HAB1: 'HAB1', SALÓ: 'SALÓ', HAB2: 'HAB2', CUINA: 'CUINA'
     };
 
     const ROOM_NAMES = {
-      HAB1: 'habitació 1', SALÓ: 'saló', HAB2: 'habitació 2', HAB3: 'habitació 3',
-      CUINA: 'cuina', WC: 'lavabo', PATI1: 'pati 1', PATI2: 'pati 2',
-      HAB5: 'habitació 5', HALL: 'hall'
+      HAB1: 'habitació 1', SALÓ: 'saló', HAB2: 'habitació 2', CUINA: 'cuina'
     };
 
     function bandIndex(bands, v) {
@@ -98,31 +95,29 @@
       return ROOM_GRID[ri][ci];
     }
 
-    const ROW_BANDS = [[0, 1], [2, 3], [4, 5]];
-    const COL_BANDS = [[0, 1], [2, 3], [4, 5]];
-
+    // Objectes bloquejats (exemple orientatiu — canvia’ls després)
     const OBJECTS = [
       { id: 'llit1', nom: 'Llit', emoji: '🛏️', room: 'HAB1', cells: [{ r: 0, c: 1 }] },
       { id: 'est1', nom: 'Estanteria', emoji: '📚', room: 'HAB1', cells: [{ r: 1, c: 0 }] },
-      { id: 'sofa1', nom: 'Sofà', emoji: '🛋️', room: 'SALÓ', cells: [{ r: 0, c: 4 }] },
-      { id: 'taula1', nom: 'Taula', emoji: '🍽️', room: 'SALÓ', cells: [{ r: 1, c: 5 }] },
-      { id: 'llit2', nom: 'Llit', emoji: '🛏️', room: 'HAB2', cells: [{ r: 0, c: 5 }] },
-      { id: 'arm1', nom: 'Armari', emoji: '🗄️', room: 'HAB2', cells: [{ r: 1, c: 4 }] },
-      { id: 'arm2', nom: 'Armari', emoji: '🗄️', room: 'CUINA', cells: [{ r: 2, c: 2 }] },
+      { id: 'sofa1', nom: 'Sofà', emoji: '🛋️', room: 'SALÓ', cells: [{ r: 3, c: 0 }] },
+      { id: 'taula1', nom: 'Taula', emoji: '🍽️', room: 'SALÓ', cells: [{ r: 4, c: 1 }] },
       { id: 'taula2', nom: 'Taula', emoji: '🍽️', room: 'CUINA', cells: [{ r: 3, c: 3 }] },
-      { id: 'est2', nom: 'Estanteria', emoji: '📚', room: 'WC', cells: [{ r: 4, c: 0 }] },
-      { id: 'est3', nom: 'Estanteria', emoji: '📚', room: 'PATI2', cells: [{ r: 4, c: 4 }] },
-      { id: 'llit3', nom: 'Llit', emoji: '🛏️', room: 'HAB5', cells: [{ r: 5, c: 5 }] }
+      { id: 'arm1', nom: 'Armari', emoji: '🗄️', room: 'CUINA', cells: [{ r: 4, c: 4 }] },
+      { id: 'est2', nom: 'Estanteria', emoji: '📚', room: 'CUINA', cells: [{ r: 4, c: 5 }] },
+      { id: 'llit2', nom: 'Llit', emoji: '🛏️', room: 'HAB2', cells: [{ r: 0, c: 5 }] },
+      { id: 'arm2', nom: 'Armari', emoji: '🗄️', room: 'HAB2', cells: [{ r: 1, c: 5 }] },
+      { id: 'est3', nom: 'Estanteria', emoji: '📚', room: 'HAB2', cells: [{ r: 2, c: 4 }] }
     ];
 
     const BLOCKED = new Set();
     OBJECTS.forEach(o => o.cells.forEach(p => BLOCKED.add(`${p.r},${p.c}`)));
 
-    const LITS = [{ r: 0, c: 1 }, { r: 0, c: 5 }, { r: 5, c: 5 }];
-    const SOFAS = [{ r: 0, c: 4 }];
-    const ARMARIS = [{ r: 1, c: 4 }, { r: 2, c: 2 }];
-    const TAULES = [{ r: 1, c: 5 }, { r: 3, c: 3 }];
-    const ESTANTERIES = [{ r: 1, c: 0 }, { r: 4, c: 0 }, { r: 4, c: 4 }];
+    // Adjacència ortogonal per a pistes (desactiver si no cal)
+    const LITS = [{ r: 0, c: 1 }, { r: 0, c: 5 }];
+    const SOFAS = [{ r: 3, c: 0 }];
+    const ARMARIS = [{ r: 4, c: 4 }, { r: 1, c: 5 }];
+    const TAULES = [{ r: 4, c: 1 }, { r: 3, c: 3 }];
+    const ESTANTERIES = [{ r: 1, c: 0 }, { r: 2, c: 4 }, { r: 5, c: 5 }];
     function adj(o, r, c) { return Math.abs(o.r - r) + Math.abs(o.c - c) === 1; }
     function near(list, r, c) { return list.some(o => adj(o, r, c)); }
     const OBJ_OK = {
@@ -143,18 +138,19 @@
       { id: 'avi', nom: 'Avi', emoji: '👴', pista: 'al costat del llit' },
       { id: 'tiet', nom: 'Tiet', emoji: '🧔', pista: 'al costat del sofà' },
       { id: 'anna', nom: 'Anna', emoji: '👩', pista: 'al costat de l\'armari' },
-      { id: 'maria', nom: 'Maria', emoji: '👩', pista: 'al costat de l\'estanteria' },
+      { id: 'maria', nom: 'Maria', emoji: '👩', pista: 'al costat de la taula' },
       { id: 'biel', nom: 'Biel', emoji: '👦', pista: 'al costat de la taula' },
       { id: 'lluna', nom: 'Lluna', emoji: '🐈', pista: 'amagada (no la reveals)' }
     ];
 
+    // Solució secreta vàlida per fila i columna (canvia’la després)
     const SOLUCIO = {
-      avi: { r: 1, c: 1 },
-      tiet: { r: 0, c: 5 },
-      anna: { r: 3, c: 2 },
-      biel: { r: 4, c: 3 },
-      maria: { r: 5, c: 0 },
-      lluna: { r: 2, c: 4 }
+      avi: { r: 0, c: 0 },
+      tiet: { r: 1, c: 4 },
+      anna: { r: 2, c: 5 },
+      maria: { r: 3, c: 3 },
+      biel: { r: 4, c: 2 },
+      lluna: { r: 5, c: 1 }
     };
 
     const placement = {};
